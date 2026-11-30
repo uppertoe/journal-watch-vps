@@ -30,6 +30,7 @@
 # scaffold-lint: public -- the www name only redirects to the apex
 www.{$DOMAIN} {
     encode zstd gzip
+    vars scaffold_gateway auth:8080
     log {
         output file /var/log/caddy/access.log {
             roll_size 20MiB
@@ -70,6 +71,7 @@ www.{$DOMAIN} {
 # scaffold-lint: public -- a public site; Django signs in its own editors and members
 {$DOMAIN} {
     encode zstd gzip
+    vars scaffold_gateway auth:8080
     log {
         output file /var/log/caddy/access.log {
             roll_size 20MiB
@@ -195,6 +197,7 @@ www.{$DOMAIN} {
 # is reached only once the check has answered.
 planka.{$DOMAIN} {
     encode zstd gzip
+    vars scaffold_gateway auth:8080
     log {
         output file /var/log/caddy/access.log {
             roll_size 20MiB
