@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   container-security:
-    uses: uppertoe/vps-base-template/.github/workflows/server-container-security.yml@fdbbee298331c2b5644f280a1298f16c435cc893
+    uses: uppertoe/vps-base-template/.github/workflows/server-container-security.yml@2d3abd3714c7ea7993be1ccfec36f5096f56fc9d
     # Only the secret the shared workflow declares is passed; the repository's
     # other secrets stay out of jobs that run images from the pull request.
     secrets:
