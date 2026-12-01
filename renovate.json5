@@ -36,6 +36,15 @@
   // Registry credential for PRIVATE first-party images lives in the
   // self-hosted runner's configuration (uppertoe/renovate-runner), not here.
   "packageRules": [
+    // Postgres majors need a planned dump and restore: Postgres will not open
+    // a data directory written by an older major. Renovate stops proposing
+    // them; a planned upgrade changes the tag by hand.
+    {
+      "description": "No Postgres major updates (planned dump and restore only)",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false,
+    },
     // ── THIRD-PARTY images ──────────────────────────────────────────────
     // Pin and group digest bumps, and hold them for a 3-day cooldown before
     // automerge, so an upstream we do not control can settle first. The
