@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   ci:
-    uses: uppertoe/vps-base-template/.github/workflows/server-ci.yml@09fd22a9e202d7f26856021b3410a613b34a58b8
+    uses: uppertoe/vps-base-template/.github/workflows/server-ci.yml@5a05ec28f907256046575de285c41c32358d9725
     # Only the secret the shared workflow declares is passed; the repository's
     # other secrets (deploy tokens, cloud keys) stay out of jobs that run
     # images from the pull request.
